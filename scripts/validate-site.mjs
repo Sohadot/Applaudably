@@ -61,7 +61,7 @@ const catalog = contents.get('products/index.html');
 assert.equal((catalog.match(/class="capability-number"/g) || []).length, 12, 'Catalog should show 12 capability families');
 assert.match(contents.get('index.html'), /Nail Studio Visual Business Kit/, 'Missing first commercial focus');
 assert.match(contents.get('custom.html'), /mailto:studio@applaudably\.com/, 'Custom inquiry email must be on brand');
-assert.match(contents.get('products/index.html'), /No direct product listing URL is configured/, 'Catalog needs honest listing state');
+assert.match(contents.get('products/index.html'), /<a\b[^>]*href="https:\/\/www\.etsy\.com\/listing\/\d+[^"]*"[^>]*>Buy on Etsy<\/a>/, 'Catalog should link each published product to its own Etsy listing');
 assert.ok(siteFiles.length >= 15, 'Unexpectedly few HTML files checked');
 
 console.log(`PASS: ${siteFiles.length} HTML files, all local links, six noindex concepts, 12 capability families, Etsy-only commerce and branded custom inquiry.`);
