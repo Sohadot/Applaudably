@@ -33,7 +33,7 @@ There are three distinct content classes, which must never be conflated:
 2. **Concept briefs** describe proposed product directions. The six historical kits remain accessible, explicitly labelled **concept / not for sale**, with `noindex,follow` and no buy links. They are intentionally excluded from the sitemap.
 3. **Finished digital products** may receive a genuine product detail page, public catalog entry and a **Buy on Etsy** button **only** after final design files are validated and an individual live Etsy listing URL is verified. A shop homepage is not a substitute for a direct product listing.
 
-The current first digital-product direction is the **Nail Studio Visual Business Kit**, under development; it is not currently represented as a purchasable product.
+The first digital-product line is the **Nail Studio Visual Business Kit**, released piece by piece. Its first published piece, the Nail Salon Instagram Highlight Covers, links to its Etsy listing from the home page and from `products/index.html#shop`. Add each new piece as a card in that `#shop` section with its own direct listing URL.
 
 The site has no checkout, cart, paid form, digital delivery endpoint or payment processing. Buyers purchase only on `https://applaudably.etsy.com`, and individual product links must point to their matching Etsy listings. Custom design inquiries use **`studio@applaudably.com`** via `mailto:`; the actual mailbox's delivery should be tested before release.
 
