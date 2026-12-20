@@ -53,7 +53,7 @@ assert.ok(contents.has(publishedPage), 'Published product detail page is missing
 assert.ok(sitemap.includes('https://applaudably.com/' + publishedPage), 'Published product absent from sitemap');
 assert.ok(contents.get(publishedPage).includes('www.etsy.com/listing/4644136341'), 'Product detail page must link to correct Etsy listing');
 for (const [file, html] of contents) {
-  for (const [, src] of html.matchAll(/<img\\b[^>]*src="([^"]+)"/gi)) {
+  for (const [, src] of html.matchAll(/<img[^>]*src="([^"]+)"/gi)) {
     if (/^(?:https?:|data:)/i.test(src)) continue;
     const dest = normalize(join(dirname(join(root, file)), src.split('?')[0]));
     assert.ok(existsSync(dest), `Broken local image: ${file} -> ${src}`);
