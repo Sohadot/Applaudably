@@ -51,7 +51,7 @@ for (const [file, html] of contents) {
 const publishedPage = 'products/nail-salon-instagram-highlight-covers.html';
 assert.ok(contents.has(publishedPage), 'Published product detail page is missing');
 assert.ok(sitemap.includes('https://applaudably.com/' + publishedPage), 'Published product absent from sitemap');
-assert.match(contents.get(publishedPage), /www\\.etsy\\.com\\/listing\\/4644136341/, 'Product detail page must link to correct Etsy listing');
+assert.ok(contents.get(publishedPage).includes('www.etsy.com/listing/4644136341'), 'Product detail page must link to correct Etsy listing');
 for (const [file, html] of contents) {
   for (const [, src] of html.matchAll(/<img\\b[^>]*src="([^"]+)"/gi)) {
     if (/^(?:https?:|data:)/i.test(src)) continue;
@@ -61,8 +61,8 @@ for (const [file, html] of contents) {
 }
 for (const file of ['nail-highlight-covers.svg', 'nail-highlight-layouts.svg', 'nail-highlight-included.svg', 'nail-highlight-artwork.svg']) {
   const content = readFileSync(join(root, 'assets/previews', file), 'utf8');
-  assert.match(content, /APPLAUDABLY PREVIEW/, `Unmarked preview: ${file}`);
-  assert.match(content, /data:image\\/jpeg;base64,/, `Missing embedded 170px thumbnail: ${file}`);
+  assert.ok(content.includes('APPLAUDABLY PREVIEW'), `Unmarked preview: ${file}`);
+  assert.ok(content.includes('data:image/jpeg;base64,'), `Missing embedded 170px thumbnail: ${file}`);
 }
 for (const name of concepts) {
   const path = `products/${name}`;
