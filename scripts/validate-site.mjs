@@ -47,6 +47,23 @@ for (const [file, html] of contents) {
   }
 }
 
+// Keep published, low-resolution previews separate from Etsy deliverables.
+const publishedPage = 'products/nail-salon-instagram-highlight-covers.html';
+assert.ok(contents.has(publishedPage), 'Published product detail page is missing');
+assert.ok(sitemap.includes('https://applaudably.com/' + publishedPage), 'Published product absent from sitemap');
+assert.ok(contents.get(publishedPage).includes('www.etsy.com/listing/4644136341'), 'Product detail page must link to correct Etsy listing');
+for (const [file, html] of contents) {
+  for (const [, src] of html.matchAll(/<img[^>]*src="([^"]+)"/gi)) {
+    if (/^(?:https?:|data:)/i.test(src)) continue;
+    const dest = normalize(join(dirname(join(root, file)), src.split('?')[0]));
+    assert.ok(existsSync(dest), `Broken local image: ${file} -> ${src}`);
+  }
+}
+for (const file of ['nail-highlight-covers.svg', 'nail-highlight-layouts.svg', 'nail-highlight-included.svg', 'nail-highlight-artwork.svg']) {
+  const content = readFileSync(join(root, 'assets/previews', file), 'utf8');
+  assert.ok(content.includes('APPLAUDABLY PREVIEW'), `Unmarked preview: ${file}`);
+  assert.ok(content.includes('data:image/jpeg;base64,'), `Missing embedded 170px thumbnail: ${file}`);
+}
 for (const name of concepts) {
   const path = `products/${name}`;
   const html = contents.get(path);
@@ -64,4 +81,4 @@ assert.match(contents.get('custom.html'), /mailto:studio@applaudably\.com/, 'Cus
 assert.match(contents.get('products/index.html'), /<a\b[^>]*href="https:\/\/www\.etsy\.com\/listing\/\d+[^"]*"[^>]*>Buy on Etsy<\/a>/, 'Catalog should link each published product to its own Etsy listing');
 assert.ok(siteFiles.length >= 15, 'Unexpectedly few HTML files checked');
 
-console.log(`PASS: ${siteFiles.length} HTML files, all local links, six noindex concepts, 12 capability families, Etsy-only commerce and branded custom inquiry.`);
+console.log(`PASS: ${siteFiles.length} HTML files, all local links and images, 4 protected previews, 1 indexed published product, six noindex concepts, 12 capability families, Etsy-only commerce and branded custom inquiry.`);
