@@ -1,10 +1,12 @@
 # Product Roadmap
 
-## Current decision — November 2026
+## Current commercial status — December 2026
 
 Applaudably.com displays **broad creative capabilities** and clearly marked **illustrative concept examples**. It does not promise to manufacture the entire possible catalog. Only finished products with verified, individual Etsy listing URLs may be presented as purchasable. There is no onsite sales or checkout system. Custom digital design inquiries go to `studio@applaudably.com`.
 
-**First focused commercial direction:** Nail Studio Visual Business Kit, comprising practical nail business graphics (services/pricing, booking and availability, appointment policies, and customer-facing social layouts). This is an **in-development direction**, not confirmed finished stock. Scope, product-market validation, final file formats, licensing, preview imagery, quality assurance and an Etsy listing are required before sale.
+**First focused commercial direction:** Nail Studio Visual Business Kit, released piece by piece. Its first published product is **Nail Salon Instagram Highlight Covers (12 designs)**, listed at `https://www.etsy.com/listing/4644136341/nail-salon-instagram-highlight-covers-12`. Other pieces of the proposed kit remain in development, not purchasable. The official site must link only completed individual listings.
+**Preview protection:** only public 170-pixel-wide Etsy thumbnails embedded in visibly watermarked SVG previews are committed to the public repository. High-resolution product designs and editable PDFs stay on Etsy's customer-delivery channel. Public visuals are low resolution and intentionally unusable as product files; this mitigates but cannot make copying impossible.
+**Factual copy:** Etsy currently describes two PDF files. Promotional image artwork may have older text referring to one PDF; rely on the live Etsy listing for exact delivery and do not claim any extra file on the site.
 
 Historical kit ideas below are retained as research and concept backlog, **not an active production commitment**.
 
